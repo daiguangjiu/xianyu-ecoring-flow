@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>闲鱼 × 日本 eco-ring 二手代购 · 业务流程方案 v2.0</title>
+<style>
+:root{
+  --navy:#15324f; --navy2:#23486b; --navy3:#35618a;
+  --gold:#c99a2e; --gold-bg:#fdf7e6; --gold-line:#efdfae;
+  --orange:#e07b39; --orange-bg:#fdf0e6; --orange-line:#f3d5bd;
+  --bg:#f4f6f9; --card:#ffffff; --text:#253242; --muted:#6b7a8d; --line:#e3e8ef;
+  --green:#2f855a; --green-bg:#eaf6ef; --green-line:#c8e6d4;
+  --red:#c0392b; --red-bg:#fdecea; --red-line:#f5c9c4;
+  --amber:#a86b12; --amber-bg:#fdf6e3; --amber-line:#f0dfb0;
+  --blue-bg:#eaf1f8; --blue-line:#cfe0f0;
+  --shadow:0 1px 3px rgba(21,50,79,.06),0 8px 24px rgba(21,50,79,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.65; font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+.hero{
+  background:linear-gradient(120deg,#102c47 0%,#1c4062 48%,#2b5b81 100%);
+  color:#fff; padding:48px 40px 40px; position:relative; overflow:hidden;
+}
+.hero:after{content:"";position:absolute;right:-70px;top:-120px;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,154,46,.20),rgba(201,154,46,0) 70%)}
+.hero:before{content:"";position:absolute;right:180px;bottom:-190px;width:340px;height:340px;border-radius:50%;
+  background:rgba(255,255,255,.035)}
+.hero-inner{max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  padding:5px 12px;border-radius:20px;margin-bottom:16px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#e8c46a}
+h1{font-size:34px;line-height:1.28;font-weight:750;letter-spacing:-.02em;margin-bottom:12px}
+h1 .accent{color:#f0cd76}
+.hero-sub{font-size:16px;color:#cfe0f0;max-width:880px;margin-bottom:22px;line-height:1.75}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:12.5px;color:#b9cde0}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.hero-meta b{color:#fff;font-weight:600}
+.conclusion{
+  margin-top:24px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);
+  border-left:4px solid #e8c46a;border-radius:8px;padding:15px 18px;max-width:1020px;
+}
+.conclusion .lab{font-size:11px;letter-spacing:.12em;color:#e8c46a;font-weight:700;margin-bottom:5px}
+.conclusion p{font-size:15px;color:#fff;line-height:1.75}
+.conclusion strong{color:#ffd9a8}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 28px 60px;display:grid;grid-template-columns:214px 1fr;gap:26px;align-items:start}
+.side{position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 10px;box-shadow:var(--shadow)}
+.side-title{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700;padding:4px 12px 10px}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;
+  color:var(--text);font-size:14px;padding:10px 12px;border-radius:8px;cursor:pointer;font-family:inherit;
+  transition:.15s;margin-bottom:2px}
+.nav-item:hover{background:var(--blue-bg)}
+.nav-item.active{background:var(--navy);color:#fff;font-weight:600}
+.nav-item .num{font-size:11px;font-weight:700;width:22px;height:22px;flex:0 0 22px;display:flex;align-items:center;
+  justify-content:center;border-radius:6px;background:var(--bg);color:var(--navy)}
+.nav-item.active .num{background:rgba(255,255,255,.18);color:#fff}
+.side-foot{border-top:1px solid var(--line);margin-top:12px;padding:12px 12px 4px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.side-foot b{color:var(--navy)}
+.main{min-width:0}
+.panel{display:none;animation:fade .25s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec{margin-bottom:22px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:20px;color:var(--navy);font-weight:700;letter-spacing:-.01em}
+.sec-head .en{font-size:11px;color:var(--muted);letter-spacing:.10em;text-transform:uppercase}
+.sec-head .tag{margin-left:auto;font-size:11px;padding:3px 9px;border-radius:5px;font-weight:600}
+.tag.gold{background:var(--gold-bg);color:#8a6714;border:1px solid var(--gold-line)}
+.tag.green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h3{font-size:15px;color:var(--navy);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h3:before{content:"";width:4px;height:15px;border-radius:2px;background:var(--gold)}
+.lead{font-size:14px;color:#405068;margin-bottom:14px}
+.muted{color:var(--muted);font-size:12.5px}
+b,strong{font-weight:700;color:var(--navy)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 12px;text-align:center;box-shadow:var(--shadow)}
+.kpi .v{font-size:24px;font-weight:800;color:var(--navy);line-height:1.15;letter-spacing:-.02em}
+.kpi .v em{font-style:normal;font-size:12px;color:var(--orange);font-weight:700;margin-left:2px}
+.kpi .l{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0 4px}
+.fnode{background:var(--blue-bg);border:1px solid var(--blue-line);border-radius:9px;
+  padding:12px 10px;text-align:center;position:relative}
+.fnode .ic{font-size:19px;line-height:1;margin-bottom:6px}
+.fnode .t{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.fnode .d{font-size:10.8px;color:var(--muted);line-height:1.45}
+.fnode .seq{position:absolute;left:7px;top:7px;width:17px;height:17px;border-radius:50%;
+  background:var(--navy);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.fnode .api{display:inline-block;margin-top:7px;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:4px;line-height:1.3}
+.fnode .api.full{background:var(--green-bg);color:var(--green);border:1px solid var(--green-line)}
+.fnode .api.part{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.fnode.hl{background:var(--gold-bg);border-color:var(--gold-line)}
+.fnode.hl .t{color:#8a6714}
+.fnode.hl .seq{background:var(--gold)}
+.fnode.svc{background:var(--green-bg);border-color:var(--green-line)}
+.fnode.svc .t{color:var(--green)}
+.fnode.svc .seq{background:var(--green)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11px;color:var(--muted);margin-top:11px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;font-style:normal}
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,1fr)}}
+.org-top{display:flex;justify-content:center;margin-bottom:14px}
+.org-gm{background:var(--navy);color:#fff;border-radius:8px;padding:9px 30px;font-weight:700;font-size:15px;letter-spacing:.05em}
+.org-cols{display:grid;grid-template-columns:1fr 1.35fr;gap:16px}
+.org-col{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fbfcfe}
+.org-col>.hd{padding:11px 15px;font-weight:700;font-size:14px;color:#fff}
+.org-col.jp>.hd{background:var(--navy2)}
+.org-col.cn>.hd{background:var(--gold)}
+.org-col>.hd small{display:block;font-weight:400;opacity:.9;font-size:11.5px;margin-top:2px}
+.org-body{padding:13px}
+.unit{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 13px;margin-bottom:10px}
+.unit:last-child{margin-bottom:0}
+.unit .u-h{font-weight:700;font-size:13.5px;color:var(--navy);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.unit .u-h .pill{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--blue-bg);color:var(--navy2)}
+.unit ul{list-style:none;font-size:12.3px;color:#4a596b;line-height:1.75}
+.unit li{padding-left:15px;position:relative}
+.unit li:before{content:"·";position:absolute;left:3px;color:var(--orange);font-weight:800}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:600;font-size:12.5px;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top;color:#3d4b5c}
+tr:nth-child(even) td{background:#fafbfd}
+td.c,th.c{text-align:center}
+.grp td{background:var(--blue-bg)!important;font-weight:700;color:var(--navy);font-size:12.5px}
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.neg{color:var(--amber);font-weight:700}
+table.compact{font-size:12px}
+table.compact th,table.compact td{padding:6px 9px}
+.copy-block{position:relative;background:#fbfcfe;border:1px solid var(--line);border-left:3px solid var(--gold);
+  border-radius:8px;padding:15px 16px;margin-bottom:12px}
+.copy-block .copy-btn{position:absolute;right:10px;top:10px;border:1px solid var(--line);background:#fff;color:var(--navy2);
+  font-size:11px;padding:4px 9px;border-radius:5px;cursor:pointer;font-family:inherit;transition:.15s}
+.copy-block .copy-btn:hover{background:var(--navy);color:#fff}
+.copy-block .h4{font-size:13px;color:var(--navy);font-weight:700;margin-bottom:8px;padding-right:70px}
+.copy-block .body{font-size:13px;color:#3d4b5c;line-height:1.8;white-space:pre-wrap}
+.alert{border-radius:8px;padding:13px 16px;margin-bottom:12px;font-size:13px;line-height:1.7;border:1px solid}
+.alert .a-t{font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:7px}
+.alert.red{background:var(--red-bg);border-color:var(--red-line);color:#8f2d22}
+.alert.amber{background:var(--amber-bg);border-color:var(--amber-line);color:#7d5410}
+.alert.blue{background:var(--blue-bg);border-color:var(--blue-line);color:var(--navy)}
+.alert.green{background:var(--green-bg);border-color:var(--green-line);color:#266044}
+.alert.gold{background:var(--gold-bg);border-color:var(--gold-line);color:#7d5f13}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini-card{background:#fbfcfe;border:1px solid var(--line);border-radius:8px;padding:13px 14px}
+.mini-card .m-t{font-weight:700;font-size:13px;color:var(--navy);margin-bottom:6px}
+.mini-card .m-d{font-size:12.3px;color:#4a596b;line-height:1.7}
+.step{display:grid;grid-template-columns:34px 1fr;gap:12px;margin-bottom:12px}
+.step .s-n{width:32px;height:32px;border-radius:8px;background:var(--navy);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-weight:800;font-size:14px}
+.step.cust .s-n{background:var(--gold)}
+.step.svc .s-n{background:var(--green)}
+.step .s-c{background:#fbfcfe;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.step .s-t{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step .s-t .who{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--blue-bg);color:var(--navy2)}
+.step.cust .s-t .who{background:var(--gold-bg);color:#8a6714}
+.step.svc .s-t .who{background:var(--green-bg);color:var(--green)}
+.step .s-t .api{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px}
+.step .s-t .api.full{background:var(--green-bg);color:var(--green);border:1px solid var(--green-line)}
+.step .s-t .api.part{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.step .s-api{font-size:11.5px;color:#266044;background:var(--green-bg);border:1px solid var(--green-line);
+  border-radius:6px;padding:6px 9px;margin-top:8px;line-height:1.6}
+.step .s-api.amber{color:#7d5410;background:var(--amber-bg);border-color:var(--amber-line)}
+.step .s-api b{color:inherit}
+.step .s-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--muted);margin-bottom:7px}
+.step .s-meta b{color:var(--navy2)}
+.step .s-d{font-size:12.5px;color:#4a596b}
+.check{list-style:none;font-size:13px}
+.check li{padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed var(--line)}
+.check li:last-child{border-bottom:0}
+.check li:before{content:"✓";position:absolute;left:2px;top:7px;color:var(--green);font-weight:800}
+.br{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.br span{font-size:11.5px;background:var(--blue-bg);color:var(--navy2);border:1px solid var(--blue-line);
+  padding:4px 9px;border-radius:5px}
+.faq{background:#fbfcfe;border:1px solid var(--line);border-radius:8px;padding:12px 15px;margin-bottom:9px}
+.faq .q{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:5px}
+.faq .q:before{content:"Q";display:inline-flex;width:19px;height:19px;align-items:center;justify-content:center;
+  background:var(--gold);color:#fff;border-radius:5px;font-size:11px;margin-right:8px}
+.faq .a{font-size:12.5px;color:#4a596b;line-height:1.75;padding-left:27px}
+.foot{text-align:center;color:var(--muted);font-size:11.5px;padding:24px 10px 0;border-top:1px solid var(--line);margin-top:26px}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);
+  color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:980px){
+  .wrap{grid-template-columns:1fr;padding:18px 16px 40px}
+  .side{position:static;display:flex;flex-wrap:wrap;gap:4px;padding:10px}
+  .side-title,.side-foot{display:none}
+  .nav-item{width:auto;flex:0 0 auto;font-size:12.5px;padding:7px 10px}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .org-cols,.grid2,.grid3{grid-template-columns:1fr}
+  h1{font-size:25px}
+  .hero{padding:32px 20px 28px}
+}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media print{
+  body{background:#fff}
+  .side,.copy-btn,.hero:before,.hero:after,#toast{display:none!important}
+  .hero{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{display:block;max-width:none;padding:0}
+  .panel{display:block!important;page-break-before:always}
+  .panel:first-child{page-break-before:avoid}
+  .card,.kpi,.tbl-wrap{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span> BUSINESS PROPOSAL · V2.0</div>
+    <h1>闲鱼 × 日本 <span class="accent">eco-ring</span><br>二手代购业务流程方案</h1>
+    <div class="hero-sub">从中国侧选品上架、客服服务，到日本 eco-ring 采购、仓储履约、跨境物流与售后闭环——一套可复制、可交付、可验收的二手代购全流程服务体系。</div>
+    <div class="hero-meta">
+      <span>方案版本：<b>v2.0 对外宣讲版</b></span>
+      <span>适用场景：<b>业务说明 · 渠道合作 · 团队宣讲</b></span>
+      <span>服务范围：<b>自营授权店铺 · 分销体系</b></span>
+      <span>更新日期：<b>2026-11-30</b></span>
+    </div>
+    <div class="conclusion">
+      <div class="lab">核心结论 / OVERVIEW</div>
+      <p>业务采用「<strong>日本侧管供给与履约、中国侧管交易与增长</strong>」的双区协同模式。中国侧完成选品定款、商品上架与客服服务，日本侧依托 eco-ring 的规模化货源完成采购、复检与出仓，物流履约中心负责转运清关与国内配送。全链路以 <strong>10 步标准流程</strong>为骨架、<strong>60 天免费仓储</strong>为履约缓冲、<strong>客服全程跟进</strong>为服务主线，费用透明、规则清晰、节点可验收。</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="side-title">目录 / CONTENTS</div>
+    <button class="nav-item active" data-tab="t1"><span class="num">01</span>项目概览</button>
+    <button class="nav-item" data-tab="t2"><span class="num">02</span>业务模式</button>
+    <button class="nav-item" data-tab="t3"><span class="num">03</span>服务流程</button>
+    <button class="nav-item" data-tab="t4"><span class="num">04</span>服务保障</button>
+    <button class="nav-item" data-tab="t5"><span class="num">05</span>费用与规则</button>
+    <button class="nav-item" data-tab="t6"><span class="num">06</span>合作赋能</button>
+    <div class="side-foot">
+      <b>使用说明</b><br>
+      · 切换模块查看完整内容<br>
+      · 带复制按钮的区块可一键取用<br>
+      · 支持浏览器打印为 PDF 宣讲册
+    </div>
+  </aside>
+
+  <main class="main">
+
+  <section class="panel active" id="t1">
+    <div class="sec">
+      <div class="sec-head"><h2>项目概览</h2><span class="en">Project Overview</span><span class="tag gold">对外宣讲</span></div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="v">318<em>+</em></div><div class="l">eco-ring 日本门店</div></div>
+        <div class="kpi"><div class="v">110<em>万+</em></div><div class="l">年经手商品件数</div></div>
+        <div class="kpi"><div class="v">60<em>天</em></div><div class="l">免费仓储期</div></div>
+        <div class="kpi"><div class="v">7–15<em>天</em></div><div class="l">整体物流时效</div></div>
+        <div class="kpi"><div class="v">3–5<em>天</em></div><div class="l">到仓直发时效</div></div>
+        <div class="kpi"><div class="v">8<em>大</em></div><div class="l">主营类目</div></div>
+      </div>
+
+      <div class="card">
+        <h3>我们做什么</h3>
+        <p class="lead">以日本 <b>eco-ring（エコリング）</b> 的规模化中古货源为供给基础，通过中国侧的商品选品、上架运营与客服服务，把日本二手好物带到闲鱼消费者手中。eco-ring 创立于 2001 年，是日本领先的综合二手商品连锁企业，全国门店 318 家以上，年经手商品超过 110 万件，拥有 200 名以上专业鉴定士，覆盖箱包、腕表、珠宝、服饰、家电、乐器、收藏品等全品类。</p>
+        <div class="grid2">
+          <div class="mini-card">
+            <div class="m-t">🇯🇵 货源端：稳定、专业、可溯源</div>
+            <div class="m-d">eco-ring 为买断式收购与自有渠道销售，商品由专业鉴定士查验分级，货源稳定、价格体系清晰、成色有据可依，避免 C2C 平台常见的卖家取消、货不对板与竞拍不确定性。</div>
+          </div>
+          <div class="mini-card">
+            <div class="m-t">🇨🇳 交易端：运营、服务、复购</div>
+            <div class="m-d">中国侧负责选品定款、定价上架、内容素材、客服接单与售后维护，把日本供给转化为闲鱼站内可成交、可复购的商品与服务体验。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>四大核心价值</h3>
+        <div class="grid2">
+          <div class="mini-card"><div class="m-t">① 货源规模化</div><div class="m-d">依托 eco-ring 全国门店与自有电商渠道，覆盖八大主营类目，选品池持续更新，不依赖单一卖家。</div></div>
+          <div class="mini-card"><div class="m-t">② 品质可核验</div><div class="m-d">采购入库后复检拍照留档，成色、配件、瑕疵如实呈现；买家 24 小时内可提出异议，问题件可协商售后。</div></div>
+          <div class="mini-card"><div class="m-t">③ 履约有缓冲</div><div class="m-d">日本仓 60 天免费仓储，支持到仓直发与到仓囤货两种模式，合单分摊国际运费，降低单件物流成本。</div></div>
+          <div class="mini-card"><div class="m-t">④ 服务贯穿全程</div><div class="m-d">售前问答、订单节点触达、运费结算、清关提醒、签收售后，客服全流程跟进，异常当日回传。</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>全链路鸟瞰（10 步 · 按序号顺序阅读）</h3>
+        <div class="flow">
+          <div class="fnode hl"><div class="seq">1</div><div class="ic">🔍</div><div class="t">选品定款</div><div class="d">货源筛选 · 成色分级</div><span class="api full">API 可对接</span></div>
+          <div class="fnode hl"><div class="seq">2</div><div class="ic">📝</div><div class="t">商品上架</div><div class="d">标题主图 · 定价发布</div><span class="api full">API 可对接</span></div>
+          <div class="fnode svc"><div class="seq">3</div><div class="ic">💬</div><div class="t">客服接单</div><div class="d">售前答疑 · 下单引导</div><span class="api part">部分 API</span></div>
+          <div class="fnode"><div class="seq">4</div><div class="ic">🛍️</div><div class="t">日本采购</div><div class="d">官方渠道下单采购</div><span class="api part">部分 API</span></div>
+          <div class="fnode"><div class="seq">5</div><div class="ic">🏭</div><div class="t">到仓复检</div><div class="d">拍照留档 · 异常拦截</div><span class="api part">部分 API</span></div>
+          <div class="fnode svc"><div class="seq">6</div><div class="ic">💰</div><div class="t">运费结算</div><div class="d">实重补差 · 合单加固</div><span class="api part">部分 API</span></div>
+          <div class="fnode"><div class="seq">7</div><div class="ic">📦</div><div class="t">打包发货</div><div class="d">合箱加固 · 渠道选择</div><span class="api part">部分 API</span></div>
+          <div class="fnode"><div class="seq">8</div><div class="ic">🛃</div><div class="t">转运清关</div><div class="d">申报查验 · 税费处理</div><span class="api part">部分 API</span></div>
+          <div class="fnode"><div class="seq">9</div><div class="ic">🚚</div><div class="t">国内配送</div><div class="d">单号回传 · 节点触达</div><span class="api full">API 可对接</span></div>
+          <div class="fnode svc"><div class="seq">10</div><div class="ic">✅</div><div class="t">签收售后</div><div class="d">异议处理 · 评价维护</div><span class="api part">部分 API</span></div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--gold)"></i>金色＝中国侧选品上架环节</span>
+          <span><i style="background:var(--green)"></i>绿色＝客服服务关键触点</span>
+          <span><i class="api full" style="background:var(--green-bg);border:1px solid var(--green-line)"></i>API 可对接＝主流程可系统化自动完成</span>
+          <span><i class="api part" style="background:var(--amber-bg);border:1px solid var(--amber-line)"></i>部分 API＝数据自动流转 + 人工确认/作业</span>
+        </div>
+        <div class="alert blue" style="margin-top:12px">
+          <div class="a-t">🔌 数字化覆盖判断</div>
+          选品数据同步、商品上下架与价格库存、订单支付与物流单号回传、异常单告警、售后状态同步，均可由系统接口自动完成；实物采购、复检、打包、清关查验与客服沟通保留人工环节，系统承担数据流转与状态同步。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>主营类目与合作对象</h3>
+        <div class="br">
+          <span>箱包 / 皮具</span><span>腕表</span><span>珠宝首饰</span><span>服饰鞋履</span>
+          <span>家居家具</span><span>家电数码</span><span>乐器 / 影音</span><span>收藏 / 爱好品</span>
+        </div>
+        <div class="grid2" style="margin-top:12px">
+          <div class="mini-card"><div class="m-t">🏪 自营授权店铺</div><div class="m-d">按授权规则运营自有店铺，使用统一模板与选品池，由系统辅助上下架与价格库存同步，享受总部供给与履约能力。</div></div>
+          <div class="mini-card"><div class="m-t">🤝 分销伙伴</div><div class="m-d">按准入标准合作，共享供给与履约能力，按规则分佣对账。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="t2">
+    <div class="sec">
+      <div class="sec-head"><h2>业务模式与专业分工</h2><span class="en">Business Model & Team</span><span class="tag gold">对外宣讲</span></div>
+
+      <div class="card">
+        <h3>双区协同：日本两团队 + 中国三中心</h3>
+        <div class="org-top"><div class="org-gm">统一管理与业务协同</div></div>
+        <div class="org-cols">
+          <div class="org-col jp">
+            <div class="hd">日本侧 · 供给与履约<small>买得到 / 收得齐 / 出得去</small></div>
+            <div class="org-body">
+              <div class="unit">
+                <div class="u-h">01 官方对接与履约组 <span class="pill">仓储+客服合并</span></div>
+                <ul>
+                  <li>eco-ring 官方渠道对接：以官方合作身份完成采购下单、缺货协调与货品问题沟通，把争议挡在出境之前</li>
+                  <li>物流管理：入库复检与拍照留档、合箱打包与易碎加固、集货出库与转运交接</li>
+                  <li>口径同步：作业口径、时效与异常当日回传，让中国侧实时掌握状态</li>
+                </ul>
+              </div>
+              <div class="unit">
+                <div class="u-h">02 商务合规组 <span class="pill">前置把关</span></div>
+                <ul>
+                  <li>官方合作资质与授权范围维护，结算与对账口径统一管理</li>
+                  <li>官方渠道接口对接与商品数据接入，采购链路稳定可溯，无需依赖本地资源池</li>
+                  <li>税务与禁运品前置拦截，避免违规货品进入流通</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="org-col cn">
+            <div class="hd">中国侧 · 交易与增长<small>选品 / 上架 / 客服 / 履约 / 系统</small></div>
+            <div class="org-body">
+              <div class="unit">
+                <div class="u-h">运营中心 <span class="pill">下设五组</span></div>
+                <ul>
+                  <li>自营店铺组：频道与店铺运营、页面装修、定价改价、活动报名</li>
+                  <li>客服组：售前问答、订单节点触达、退换处理、评价维护</li>
+                  <li>采购组：选品定款、官方渠道下单与跟单、成色确认</li>
+                  <li>分销与授权组：授权店铺与分销伙伴招募、分佣对账、履约抽检</li>
+                  <li>广告投放组：站内投流、关键词出价、素材生产与效果复盘</li>
+                </ul>
+              </div>
+              <div class="unit">
+                <div class="u-h">技术中心 <span class="pill">下设四模块</span></div>
+                <ul>
+                  <li>闲鱼海淘 API 打通：订单、支付、物流单号自动回传</li>
+                  <li>授权店铺自动化：批量上下架、标题标签模板化、价格库存同步</li>
+                  <li>运营数据后台：单量、动销、毛利、结算统一入库，经营看板共用</li>
+                  <li>日本渠道数据对接：可售清单、成色照片、库存同步与价格映射</li>
+                </ul>
+              </div>
+              <div class="unit">
+                <div class="u-h">物流履约中心 <span class="pill">转运与清关组</span></div>
+                <ul>
+                  <li>转运商管理、申报与查验、丢件与破损理赔</li>
+                  <li>与客户侧客服协同，物流节点触达与异常处置合流</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alert blue" style="margin-top:14px">
+          <div class="a-t">🤝 协同原则</div>
+          <b>一条主线、两端分工、一套数据。</b>以「选品 → 上架 → 采购 → 履约 → 售后」为主线：日本侧凭官方合作身份负责供给与履约，把货买得到、收得齐、出得去；中国侧负责交易与增长，承接选品上架、客服服务与物流配送。两端共用一套选品池与一套数据口径，凡能接口化的环节（商品数据、订单支付、物流单号、库存价格、异常告警）一律走 API，人工只处理需要判断与实物的节点。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>系统能力：四层效率引擎</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th style="width:170px">模块</th><th>定位</th><th>能力清单</th></tr></thead>
+            <tbody>
+              <tr><td><b>① 闲鱼 API 打通</b></td><td>服务自营授权店铺</td><td>订单/支付/物流单号自动回传；异常单自动拦截告警；评价与售后状态同步</td></tr>
+              <tr><td><b>② 授权店铺自动化</b></td><td>用系统管店</td><td>批量上下架、标题标签模板化；价格库存同步、下单后自动改价；统一总部模板减少漏改漏下架</td></tr>
+              <tr><td><b>③ 运营数据后台</b></td><td>一套口径看全盘</td><td>单量/动销/毛利/结算统一入库；日出经营看板双区共用；按类目/SKU/店铺三维拆解</td></tr>
+              <tr><td><b>④ 日本渠道数据对接</b></td><td>供给搬进系统</td><td>可售清单、成色照片与库存同步；价格映射与库存对齐防超卖错价；商品数据回流供选品定价</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>为什么选择这套模式</h3>
+        <div class="grid3">
+          <div class="mini-card"><div class="m-t">货源不靠运气</div><div class="m-d">eco-ring 规模化、买断式货源，商品定价清晰、供给稳定，区别于竞拍平台的不确定性。</div></div>
+          <div class="mini-card"><div class="m-t">流程可以复制</div><div class="m-d">10 步标准流程、统一模板与系统工具，自营授权店铺与分销伙伴按同一套方法执行，降低个人能力依赖。</div></div>
+          <div class="mini-card"><div class="m-t">服务看得见</div><div class="m-d">入库照片、物流单号、节点触达、售后留痕，每个关键动作可核对、可追溯。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="t3">
+    <div class="sec">
+      <div class="sec-head"><h2>全链路服务流程</h2><span class="en">End-to-End Service Flow</span><span class="tag green">客户可见</span></div>
+
+      <div class="card">
+        <h3>标准流程 · 10 步节点</h3>
+
+        <div class="step cust"><div class="s-n">1</div><div class="s-c">
+          <div class="s-t">中国商品选品定款 <span class="who">中国侧 · 采购组</span><span class="api full">API 可对接</span></div>
+          <div class="s-meta"><span>输入：<b>日本渠道可售清单</b></span><span>输出：<b>选品表 + 定价测算</b></span></div>
+          <div class="s-d">从 eco-ring 可售清单与门店渠道筛选商品，核对成色等级、配件完整度、市场行情与动销预期，控制价格带与库存风险，形成确认后的选品表。</div>
+          <div class="s-api">🔌 <b>标准化 API 对接：</b>日本渠道商品数据接口同步可售清单、成色照片、库存与价格映射；拍品数据回流运营数据后台供选品与定价判断。</div>
+        </div></div>
+
+        <div class="step cust"><div class="s-n">2</div><div class="s-c">
+          <div class="s-t">中国商品上架 <span class="who">中国侧 · 自营店铺组</span><span class="api full">API 可对接</span></div>
+          <div class="s-meta"><span>系统：<b>模板化上架</b></span><span>输出：<b>可成交商品页</b></span></div>
+          <div class="s-d">按统一模板制作标题、主图、详情与标签，如实描述成色与瑕疵，标明运费规则与到货时效；定价改价、活动报名与频道位争取同步跟进，抢曝光。</div>
+          <div class="s-api">🔌 <b>标准化 API 对接：</b>闲鱼接口批量上下架、标题与标签模板化、价格与库存同步、下单后自动改价；异常单自动拦截告警。</div>
+        </div></div>
+
+        <div class="step svc"><div class="s-n">3</div><div class="s-c">
+          <div class="s-t">客服接单与售前服务 <span class="who">中国侧 · 客服组</span><span class="api part">部分 API</span></div>
+          <div class="s-meta"><span>触点：<b>闲鱼站内</b></span><span>关键：<b>预期管理</b></span></div>
+          <div class="s-d">解答成色、尺寸、运费与到货时间；说明代购流程、1 小时取消规则与退换政策；下单后主动触达节点，缺货时提供替代方案。所有沟通在站内完成并留痕。</div>
+          <div class="s-api amber">🔌 <b>可 API 部分：</b>订单与支付信息自动回传系统、缺货状态自动告警、节点触达自动触发。<b>保留人工：</b>成色咨询、方案建议与预期沟通。</div>
+        </div></div>
+
+        <div class="step"><div class="s-n">4</div><div class="s-c">
+          <div class="s-t">日本 eco-ring 采购下单 <span class="who">日本侧 · 官方对接与履约组</span><span class="api part">部分 API</span></div>
+          <div class="s-meta"><span>方式：<b>官方渠道接口下单</b></span><span>系统：<b>采购跟单</b></span></div>
+          <div class="s-d">依据选品表通过 eco-ring 官方渠道完成买断式采购，核对商品编号、成色与配件；遇缺货或货品问题当日回传中国侧，由客服给出替代方案或取消处理。</div>
+          <div class="s-api amber">🔌 <b>可 API 部分：</b>官方渠道库存与售价实时对齐、下单指令与采购状态回传、缺货自动告警。<b>保留人工：</b>货品成色判断、异常协调与替代方案沟通。</div>
+        </div></div>
+
+        <div class="step"><div class="s-n">5</div><div class="s-c">
+          <div class="s-t">到仓复检与拍照留档 <span class="who">日本侧 · 履约组</span><span class="api part">部分 API</span></div>
+          <div class="s-meta"><span>输出：<b>入库照片</b></span><span>时效：<b>免费仓储 60 天起算</b></span></div>
+          <div class="s-d">商品到仓后复检成色、核对配件、拍照留档；错发漏发与异常当日回传，把争议挡在出境之前。照片同步客户确认，作为售后凭证。</div>
+          <div class="s-api amber">🔌 <b>可 API 部分：</b>入库状态与照片自动上传、仓储计时与超期提醒自动触发、异常单自动告警。<b>保留人工：</b>实物复检、成色判定与配件核对。</div>
+        </div></div>
+
+        <div class="step svc"><div class="s-n">6</div><div class="s-c">
+          <div class="s-t">运费结算与发货确认 <span class="who">中国侧 · 客服组</span><span class="api part">部分 API</span></div>
+          <div class="s-meta"><span>关键：<b>按实重补差</b></span><span>风险节点：<b>纠纷高发</b></span></div>
+          <div class="s-d">页面标注 1 元为预付运费；到仓后客服发送实际重量并联系补运费，客户拍下专属运费链接。额外包装预估 50g–500g，出库后按实际重量退款。</div>
+          <div class="s-api amber">🔌 <b>可 API 部分：</b>实重数据回传、运费自动测算、专属运费链接生成、支付状态同步与催付提醒。<b>保留人工：</b>费用解释与争议沟通。</div>
+        </div></div>
+
+        <div class="step"><div class="s-n">7</div><div class="s-c">
+          <div class="s-t">合箱打包与发货 <span class="who">日本侧 · 履约组</span><span class="api part">部分 API</span></div>
+          <div class="s-meta"><span>可选：<b>合单 / 拍照 / 加固</b></span></div>
+          <div class="s-d">按客户选择执行合箱、加固、拍照；易碎品与异形件暂不支持合单。超过 60 天未处理将按规则自动发货。</div>
+          <div class="s-api amber">🔌 <b>可 API 部分：</b>合单指令下发、发货渠道与状态回传、超期自动发货规则触发。<b>保留人工：</b>合箱作业、加固操作与易碎品判定。</div>
+        </div></div>
+
+        <div class="step"><div class="s-n">8</div><div class="s-c">
+          <div class="s-t">转运清关 <span class="who">中国侧 · 物流履约中心</span><span class="api part">部分 API</span></div>
+          <div class="s-meta"><span>合规：<b>日本侧前置把关</b></span><span>税费：<b>代缴 / 自理</b></span></div>
+          <div class="s-d">申报与查验；中通/韵达、顺丰为本店代缴税，EMS 税费自理。海关抽查导致清关顺延属常见情况，须提前告知客户并做好预期管理。</div>
+          <div class="s-api amber">🔌 <b>可 API 部分：</b>转运单号与清关状态回传、税费信息同步、延误自动告警与节点通知。<b>保留人工：</b>申报决策、查验配合与异常处置。</div>
+        </div></div>
+
+        <div class="step"><div class="s-n">9</div><div class="s-c">
+          <div class="s-t">国内配送 <span class="who">中国侧 · 物流履约中心 + 客服</span><span class="api full">API 可对接</span></div>
+          <div class="s-meta"><span>系统：<b>单号自动回传</b></span></div>
+          <div class="s-d">物流单号回传闲鱼；订单节点主动触达，异常件当日反馈并给替代方案。</div>
+          <div class="s-api">🔌 <b>标准化 API 对接：</b>物流单号自动回传闲鱼、签收状态与轨迹同步、节点触达自动触发、异常件自动拦截告警。</div>
+        </div></div>
+
+        <div class="step svc"><div class="s-n">10</div><div class="s-c">
+          <div class="s-t">签收与售后闭环 <span class="who">中国侧 · 客服组</span><span class="api part">部分 API</span></div>
+          <div class="s-meta"><span>窗口：<b>签收 24 小时内</b></span><span>动作：<b>评价维护 / 差评回捞</b></span></div>
+          <div class="s-d">签收后 24 小时内可提出错发漏发异议；评价状态同步系统，差评回捞，问题回流选品与履约环节形成闭环。</div>
+          <div class="s-api amber">🔌 <b>可 API 部分：</b>评价与售后状态同步回系统、异议单自动建单、24 小时窗口自动计时。<b>保留人工：</b>责任判定、退换沟通与评价维护。</div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <h3>客服服务：贯穿全程的服务主线</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th style="width:110px">阶段</th><th>服务内容</th><th>服务标准</th></tr></thead>
+            <tbody>
+              <tr><td><b>售前</b></td><td>成色、尺寸、运费、到货时间答疑；代购流程与规则说明；缺货替代方案</td><td>口径统一、不夸大、不承诺确定性结果</td></tr>
+              <tr><td><b>下单</b></td><td>订单确认、1 小时取消规则告知、采购启动通知</td><td>关键信息站内留痕</td></tr>
+              <tr><td><b>到仓</b></td><td>入库照片同步、实际重量告知、运费补差与发货方式确认</td><td>24 小时内触达，费用透明</td></tr>
+              <tr><td><b>在途</b></td><td>清关进度、物流单号、延误说明与加急渠道咨询</td><td>节点主动触达，异常当日反馈</td></tr>
+              <tr><td><b>签收</b></td><td>收货确认、24 小时异议受理、错漏发处理</td><td>责任清晰、凭证齐全</td></tr>
+              <tr><td><b>售后</b></td><td>退换退款处理、评价维护、差评回捞、复购引导</td><td>按规则处理，问题回流改进</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>到仓直发 vs 到仓囤货</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th style="width:120px">对比维度</th><th>到仓直发</th><th>到仓囤货</th></tr></thead>
+            <tbody>
+              <tr><td><b>作业方式</b></td><td>商品到仓后直接发货</td><td>先存仓，等待多单合并</td></tr>
+              <tr><td><b>时效</b></td><td class="yes">最快 3–5 天</td><td class="neg">视囤货周期，时效较长</td></tr>
+              <tr><td><b>费用</b></td><td>标价即到手价，更省心</td><td class="yes">支持合单，分摊国际运费更划算</td></tr>
+              <tr><td><b>可选项</b></td><td>标准发货</td><td class="yes">拍照服务、发货方式、加固方式更灵活</td></tr>
+              <tr><td><b>适合客户</b></td><td>急用、单件、尝鲜</td><td>多件、价格敏感、愿等待</td></tr>
+              <tr><td><b>提示</b></td><td>运费按实重补差，提前说明</td><td>合单可能导致税费变高；易碎/异形不支持</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>可直接使用的对外话术</h3>
+        <div class="copy-block">
+          <button class="copy-btn">复制</button>
+          <div class="h4">📌 运费补差通知</div>
+          <div class="body">亲，您的商品已到日本仓并完成入库拍照，实际重量为 ___g，预估国际运费 ___ 元（含包装预估 ___g）。请在本链接支付专属运费，我们收到后 24 小时内安排合箱发货。如需合单、加固或拍照服务，请在本店留言告知，我们统一安排～</div>
+        </div>
+        <div class="copy-block">
+          <button class="copy-btn">复制</button>
+          <div class="h4">📌 清关延误说明</div>
+          <div class="body">亲，您的包裹已进入国内清关环节。近期海关抽查较多，实际清关时效以海关为准，节假日后可能顺延，属于常见情况，我们会持续跟进并第一时间同步您。如需加急可在本店咨询特快渠道～</div>
+        </div>
+        <div class="copy-block">
+          <button class="copy-btn">复制</button>
+          <div class="h4">📌 到仓超期提醒</div>
+          <div class="body">亲，您的商品已到仓并享受 60 天免费仓储，目前剩余 ___ 天。超期后将进入有偿保管（2 元/单/天），超存 90 天将自动安排发货。建议您尽快确认发货方式，避免产生额外费用～</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="t4">
+    <div class="sec">
+      <div class="sec-head"><h2>服务保障体系</h2><span class="en">Service Assurance</span><span class="tag green">客户可见</span></div>
+
+      <div class="card">
+        <h3>仓储与时效保障</h3>
+        <div class="grid3">
+          <div class="mini-card"><div class="m-t">60 天免费仓储</div><div class="m-d">包裹抵达日本仓后享有 60 天免费仓储，给客户充足的确认与合单时间。</div></div>
+          <div class="mini-card"><div class="m-t">30 天有偿保管</div><div class="m-d">超期进入有偿保管期，按每单 2 元/天计费，费用规则提前告知。</div></div>
+          <div class="mini-card"><div class="m-t">90 天处置规则</div><div class="m-d">超存 90 天将自动选择无物流发货，避免长期占用仓储资源。</div></div>
+        </div>
+        <div class="alert blue" style="margin-top:12px">
+          <div class="a-t">⏱ 时效说明</div>
+          整体时效 7–15 天，受日本采购发货与国际物流影响；到仓直发模式最快 3–5 天。海关抽查、节假日与同批次收件信息重复会影响清关顺序，实际时效以海关为准。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>物流渠道与包装服务</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th style="width:130px">渠道</th><th>特点</th><th>适用场景</th></tr></thead>
+            <tbody>
+              <tr><td><b>EMS</b></td><td>海关抽检、默认实报；二手衣物类默认仅支持 EMS</td><td>衣物、鞋类、未提供身份证号的订单</td></tr>
+              <tr><td><b>中通 / 韵达</b></td><td>本店代缴税，需提供大陆身份证号用于报关，随机发货</td><td>常规品类、希望税费代缴</td></tr>
+              <tr><td><b>顺丰</b></td><td>本店代缴税，订单金额超 1000 元另收 0.5% 保价费</td><td>高价值商品、偏好顺丰配送</td></tr>
+              <tr><td><b>小包专线</b></td><td>小件专用航空线路，限 500g 以下，仅限指定品类</td><td>色卡、明信片、卡牌、立牌、徽章、毛绒玩具、杯垫、钥匙扣</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="muted" style="margin-top:9px">小包专线暂不支持海南、甘肃、宁夏、青海、新疆、西藏等地区；重量为包含快递包装的重量。</div>
+      </div>
+
+      <div class="card">
+        <h3>装箱与加固服务</h3>
+        <div class="tbl-wrap">
+          <table class="compact">
+            <thead><tr><th>服务项目</th><th>说明</th><th class="c">价格</th></tr></thead>
+            <tbody>
+              <tr><td>额外气泡</td><td>物流外箱单独加双层气泡膜</td><td class="c">10 元/件</td></tr>
+              <tr><td>额外套袋</td><td>物流外箱单独加额外套袋</td><td class="c">15 元/单</td></tr>
+              <tr><td>限发合单</td><td>多个商品一起寄发，超 1kg 后</td><td class="c">5 元/单</td></tr>
+              <tr><td>包裹内附件</td><td>需添置用品请单独告知客服</td><td class="c">25 元/件</td></tr>
+              <tr><td>加固打包手续费</td><td>尺寸过大或超重，与运费同付</td><td class="c">40 元/单</td></tr>
+              <tr><td>超期仓储</td><td>超 60 天后按天计费</td><td class="c">2 元/天·单</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>合规经营承诺</h3>
+        <div class="grid2">
+          <div class="mini-card"><div class="m-t">站内交易</div><div class="m-d">商品信息、沟通与交易均在闲鱼站内完成；不引导站外交易，不发布第三方联系方式与外部链接。</div></div>
+          <div class="mini-card"><div class="m-t">如实描述</div><div class="m-d">二手商品存在正常使用痕迹属正常情况；图片由商品方提供，实物符合成色描述即视为符合预期。</div></div>
+          <div class="mini-card"><div class="m-t">依法申报</div><div class="m-d">按海关要求如实申报，个人物品以自用、合理数量为限；税费以海关税单为准。</div></div>
+          <div class="mini-card"><div class="m-t">信息保护</div><div class="m-d">报关所需身份信息仅用于申报用途，最小化收集、妥善保管，不作其他用途。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="t5">
+    <div class="sec">
+      <div class="sec-head"><h2>费用标准与服务规则</h2><span class="en">Fees & Policies</span><span class="tag green">客户可见</span></div>
+
+      <div class="card">
+        <h3>退货退款规则</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th style="width:180px">订单状态</th><th style="width:230px">具体情形</th><th style="width:120px">是否可退款</th><th>退货物流费</th></tr></thead>
+            <tbody>
+              <tr class="grp"><td colspan="4">订单入库前</td></tr>
+              <tr><td rowspan="5">入库前</td><td>拍下商品，尚未采购</td><td class="yes">可全额退款</td><td rowspan="5" class="c">无</td></tr>
+              <tr><td>采购成功，eco-ring 未发货，7 天内</td><td class="no">不可退款</td></tr>
+              <tr><td>采购成功，eco-ring 未发货，超出 7 天</td><td class="yes">可全额退款</td></tr>
+              <tr><td>eco-ring 已发货但未入库，20 天以内</td><td class="no">不可退款</td></tr>
+              <tr><td>eco-ring 已发货但未入库，超出 20 天</td><td class="yes">可全额退款</td></tr>
+              <tr class="grp"><td colspan="4">订单入库后</td></tr>
+              <tr><td>检查错发漏发订单</td><td>仓库检查发现异常时</td><td class="yes">可全额退款</td><td rowspan="3" class="c">无</td></tr>
+              <tr><td>检查错发漏发订单</td><td>仓库检查无异常</td><td class="no">不可退款</td></tr>
+              <tr><td>入库拍照服务订单</td><td>买家 24 小时内提出异常 / 超过 24 小时未提出异议</td><td><span class="neg">可协商售后</span> / <span class="no">不可退款</span></td></tr>
+              <tr class="grp"><td colspan="4">订单发货后</td></tr>
+              <tr><td>发货后</td><td>买家因个人原因申请退款，或拒绝收货</td><td class="no">不可退款</td><td class="c">无</td></tr>
+              <tr><td>发货后</td><td>因物流原因导致的丢件，或包裹外箱破损导致商品损失</td><td class="yes">可全额退款</td><td class="c"><b>本店承担</b></td></tr>
+              <tr><td>发货后</td><td>买家签收 24 小时内发现错发漏发（仓库检查失误）</td><td class="yes">可全额退款</td><td class="c"><b>本店承担</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>买前须知 · 核心条款</h3>
+        <div class="grid2">
+          <div class="mini-card">
+            <div class="m-t">退换货政策</div>
+            <div class="m-d">① eco-ring 直邮商品不支持无理由退货，下单后不支持主动取消。<br>② 商品到仓后，入库 <b>50 天内</b>可申请退货（出库后不支持）。<br>③ 图片由商品方提供，实物颜色或细微色差问题不支持退货。</div>
+          </div>
+          <div class="mini-card">
+            <div class="m-t">物流信息</div>
+            <div class="m-d">发货地：日本；时效 <b>7–15 天</b>（日本发货 + 国际运输）。海关抽查会影响清关时效。大件或多数量商品可能需拆箱（需补服务费）。</div>
+          </div>
+          <div class="mini-card">
+            <div class="m-t">关税说明</div>
+            <div class="m-d">EMS 税费自理，海关抽检默认实报；中通/韵达、顺丰由本店代缴税，应征税额 <b>≤50 元免收</b>，税率按品类（一般 13–20%，高档品 50%），以海关税单为准。行邮税税率分 3% / 13% / 20% / 50% 四档。</div>
+          </div>
+          <div class="mini-card">
+            <div class="m-t">合单服务</div>
+            <div class="m-d">易碎品、异形件暂不支持合单；按海关规定税费按包裹总价计算，合单后税费可能变高。每笔订单商品数少于 30 件可享错漏发检查服务。</div>
+          </div>
+          <div class="mini-card">
+            <div class="m-t">增值服务</div>
+            <div class="m-d">可选拍照服务、发货方式与加固方式；打包加固、额外气泡、额外套袋等按需选购，费用见服务保障页。</div>
+          </div>
+          <div class="mini-card">
+            <div class="m-t">特别提醒</div>
+            <div class="m-d">本店商品均为日本代购商品，如需取消请在下单成功后 <b>1 小时内</b>取消，超时无法申请退款。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>异形件标准（不支持合单）</h3>
+        <div class="tbl-wrap">
+          <table class="compact">
+            <thead><tr><th style="width:50px">#</th><th>判定标准</th></tr></thead>
+            <tbody>
+              <tr><td class="c">①</td><td>正方形/长方形常规包装重量 &gt; 10kg，或箱子任意边长 &gt; 60cm，或三边总长 &gt; 120cm</td></tr>
+              <tr><td class="c">②</td><td>非书籍商品重量 &gt; 10kg，书籍类商品重量 &gt; 20kg</td></tr>
+              <tr><td class="c">③</td><td>附带厂商正规全新包装盒（彩盒）的：全新电饭煲、游戏机、电脑</td></tr>
+              <tr><td class="c">④</td><td>全部（含新品、二手）缝纫机、显示器、露营灯（带玻璃罩）、易碎材质锅</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>国际运费价格表（到手价，国内物流不另收费）</h3>
+        <div class="tbl-wrap">
+          <table class="compact">
+            <thead><tr><th>重量 (g)</th><th class="c">小包专线</th><th class="c">中通/韵达</th><th class="c">顺丰</th><th class="c">EMS</th></tr></thead>
+            <tbody>
+              <tr><td>≤100</td><td class="c">19</td><td class="c">20</td><td class="c">30</td><td class="c" rowspan="5">76</td></tr>
+              <tr><td>≤200</td><td class="c">23</td><td class="c">28</td><td class="c">38</td></tr>
+              <tr><td>≤300</td><td class="c">28</td><td class="c">36</td><td class="c">46</td></tr>
+              <tr><td>≤400</td><td class="c">33</td><td class="c">40</td><td class="c">50</td></tr>
+              <tr><td>≤500</td><td class="c">38</td><td class="c">45</td><td class="c">55</td></tr>
+              <tr><td>≤600</td><td class="c" rowspan="20">暂不支持</td><td class="c">50</td><td class="c">60</td><td class="c">84</td></tr>
+              <tr><td>≤700</td><td class="c">52</td><td class="c">62</td><td class="c">92</td></tr>
+              <tr><td>≤800</td><td class="c">54</td><td class="c">64</td><td class="c">99</td></tr>
+              <tr><td>≤900</td><td class="c">56</td><td class="c">66</td><td class="c">107</td></tr>
+              <tr><td>≤1000</td><td class="c">58</td><td class="c">68</td><td class="c">115</td></tr>
+              <tr><td>≤1100</td><td class="c">60</td><td class="c">70</td><td class="c" rowspan="3">131</td></tr>
+              <tr><td>≤1200</td><td class="c">62</td><td class="c">72</td></tr>
+              <tr><td>≤1250</td><td class="c">64</td><td class="c">74</td></tr>
+              <tr><td>≤1300</td><td class="c">66</td><td class="c">76</td><td class="c" rowspan="3">146</td></tr>
+              <tr><td>≤1400</td><td class="c">66</td><td class="c">78</td></tr>
+              <tr><td>≤1500</td><td class="c">68</td><td class="c">78</td></tr>
+              <tr><td>≤1600</td><td class="c">70</td><td class="c">80</td><td class="c" rowspan="3">162</td></tr>
+              <tr><td>≤1700</td><td class="c">72</td><td class="c">82</td></tr>
+              <tr><td>≤1800</td><td class="c">74</td><td class="c">84</td><td class="c" rowspan="2">177</td></tr>
+              <tr><td>≤1900</td><td class="c">76</td><td class="c">86</td></tr>
+              <tr><td>≤2000</td><td class="c">78</td><td class="c">88</td><td class="c" rowspan="6">203</td></tr>
+              <tr><td>≤2100</td><td class="c">85</td><td class="c">95</td></tr>
+              <tr><td>≤2200</td><td class="c">88</td><td class="c">98</td></tr>
+              <tr><td>≤2300</td><td class="c">90</td><td class="c">100</td></tr>
+              <tr><td>≤2400</td><td class="c">92</td><td class="c">102</td></tr>
+              <tr><td>≤2500</td><td class="c">94</td><td class="c">104</td></tr>
+              <tr><td>≤2600</td><td class="c">96</td><td class="c">106</td><td class="c" rowspan="5">229</td></tr>
+              <tr><td>≤2700</td><td class="c">100</td><td class="c">110</td></tr>
+              <tr><td>≤2800</td><td class="c">102</td><td class="c">112</td></tr>
+              <tr><td>≤2900</td><td class="c">104</td><td class="c">114</td></tr>
+              <tr><td>≤3000</td><td class="c">106</td><td class="c">116</td></tr>
+              <tr><td>≤3500</td><td class="c">115</td><td class="c">125</td><td class="c">255</td></tr>
+              <tr><td>3.5–6kg</td><td class="c">—</td><td class="c">500g/档<br>每 500g +12 元</td><td class="c">500g/档<br>每 500g +12 元</td><td class="c">500g/档<br>每 500g +26 元</td></tr>
+              <tr><td>6–30kg</td><td class="c">—</td><td class="c">500g/档<br>每 500g +12 元</td><td class="c">500g/档<br>每 500g +12 元</td><td class="c">1kg/档<br>每 1kg +40 元</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="muted" style="margin-top:9px">顺丰订单金额超 1000 元额外收取 0.5% 保价费；偏远地区附加费：中通/韵达内蒙古/青海/甘肃 3.5 元/kg、海南/宁夏/新疆/西藏 12 元/kg；顺丰黑龙江/吉林/内蒙古/青海/云南 5 元/kg、新疆/西藏 20 元/kg。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="t6">
+    <div class="sec">
+      <div class="sec-head"><h2>合作与赋能</h2><span class="en">Partnership & Enablement</span><span class="tag gold">对外宣讲</span></div>
+
+      <div class="card">
+        <h3>三种参与方式</h3>
+        <div class="grid3">
+          <div class="mini-card">
+            <div class="m-t">🏪 自营授权店铺</div>
+            <div class="m-d">以授权身份运营自有店铺，共享日本渠道可售清单与统一模板，系统辅助上下架、标题标签、价格库存同步，总部提供供给与履约能力背书。</div>
+          </div>
+          <div class="mini-card">
+            <div class="m-t">🤝 分销伙伴</div>
+            <div class="m-d">按准入标准合作，共享日本供给与履约能力；分佣结算规则清晰，月度对账、考核与清退机制明确。</div>
+          </div>
+          <div class="mini-card">
+            <div class="m-t">📦 全案托管</div>
+            <div class="m-d">由专业团队完成选品、上架、采购、履约与客服全流程运营，适合希望省心经营的合作方。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>数字化对接能力清单</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th style="width:170px">能力模块</th><th>对接对象</th><th>覆盖流程节点</th><th>价值</th></tr></thead>
+            <tbody>
+              <tr><td><b>① 日本渠道数据对接</b></td><td>eco-ring 官方渠道</td><td>选品定款①、日本采购④</td><td>可售清单、成色照片、库存与价格实时同步，防超卖错价</td></tr>
+              <tr><td><b>② 闲鱼平台 API</b></td><td>闲鱼店铺</td><td>商品上架②、客服接单③、国内配送⑨</td><td>订单/支付/物流单号自动回传，异常单告警，评价售后同步</td></tr>
+              <tr><td><b>③ 店铺自动化</b></td><td>自营授权店铺</td><td>商品上架②、定价改价</td><td>批量上下架、模板化标题标签、价格库存同步、下单后自动改价</td></tr>
+              <tr><td><b>④ 运营数据后台</b></td><td>双区经营看板</td><td>全链路数据汇总</td><td>单量、动销、毛利、结算统一入库，按类目/SKU/店铺三维拆解</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert gold" style="margin-top:12px">
+          <div class="a-t">🎯 数字化原则</div>
+          凡是可标准化的数据流转一律走接口：商品数据、订单支付、物流单号、库存价格、异常告警、售后状态。人工聚焦需要判断与实物的节点——选品判断、成色复检、打包加固、清关查验与客户沟通，做到「系统跑数据、人做决策」。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>合作支持清单</h3>
+        <ul class="check">
+          <li>共享 eco-ring 官方渠道可售清单与选品池，持续更新类目与价格带</li>
+          <li>统一商品模板、标题标签与详情页规范，降低内容门槛</li>
+          <li>日本侧官方渠道采购、复检、仓储与合箱履约能力开放</li>
+          <li>物流渠道、清关与代缴税方案支持</li>
+          <li>客服话术库与常见问题处理流程输出</li>
+          <li>API 接口与自动化工具接入支持，减少重复手工操作</li>
+          <li>授权店铺履约质量抽检，保障整体服务标准</li>
+          <li>数据后台按类目、SKU、店铺三维拆解，辅助经营决策</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>常见问题</h3>
+        <div class="faq"><div class="q">日本 eco-ring 和煤炉有什么区别？</div><div class="a">eco-ring 是日本连锁中古商品企业，以买断式收购和自有渠道销售为主，商品定价清晰、货源稳定；而 C2C 平台以个人卖家挂售与竞拍为主，存在卖家取消、货不对板等不确定性。本方案以 eco-ring 官方渠道为主要货源，采购流程为选款后下单采购，无需竞拍。</div></div>
+        <div class="faq"><div class="q">整体需要多久才能收到商品？</div><div class="a">整体时效 7–15 天，受日本发货与国际物流影响；到仓直发模式最快 3–5 天。海关抽查与节假日会影响清关时效，客服会在关键节点主动同步。</div></div>
+        <div class="faq"><div class="q">运费为什么到仓后还要补差？</div><div class="a">商品页面标注的 1 元为预付运费，国际运费按实际重量结算。商品到日本仓后客服会发送实际重量并联系支付运费；额外包装预估 50g–500g，出库后按实际重量退款。</div></div>
+        <div class="faq"><div class="q">商品有使用痕迹可以退吗？</div><div class="a">二手商品存在正常使用痕迹不视为质量问题；图片由商品方提供，实物符合成色描述即不支持无理由退货。如仓库检查发现错发漏发，或签收 24 小时内确认属仓库检查失误，可全额退款且退货物流费由本店承担。</div></div>
+        <div class="faq"><div class="q">仓储超期会怎样？</div><div class="a">抵达日本仓后享 60 天免费仓储；超期进入 30 天有偿保管期，按每单 2 元/天计费；超存 90 天将自动选择无物流发货。</div></div>
+        <div class="faq"><div class="q">哪些环节可以自动化，哪些必须人工？</div><div class="a">商品数据同步、批量上下架、价格库存同步、订单与物流单号回传、异常告警与售后状态同步由 API 自动完成；实物采购、成色复检、打包加固、清关查验与客户沟通保留人工，确保品质与服务可控。</div></div>
+      </div>
+
+      <div class="card">
+        <h3>宣讲资料清单</h3>
+        <div class="copy-block">
+          <button class="copy-btn">复制</button>
+          <div class="h4">📎 可随方案一并提供的材料</div>
+          <div class="body">· 全流程方案宣讲册（本文件，可打印为 PDF）
+· 组织结构与专业分工说明
+· 全链路服务流程图（含 API 可对接标记）
+· 数字化对接能力清单
+· 客服话术库（运费补差 / 清关延误 / 超期提醒）
+· 运费与增值服务价格表
+· 退换货规则与买前须知</div>
+        </div>
+        <div class="copy-block">
+          <button class="copy-btn">复制</button>
+          <div class="h4">🚀 合作咨询引导话术</div>
+          <div class="body">我们提供从选品上架、采购履约到客服售后的完整闭环能力，货源来自日本 eco-ring 官方渠道，流程标准化、费用透明、节点可验收，商品与订单数据由 API 自动流转。您可以先了解 10 步服务流程与费用规则，再根据自身情况选择自营授权店铺、分销合作或全案托管方式，我们会有专属顾问为您对齐方案。</div>
+        </div>
+      </div>
+
+      <div class="alert green">
+        <div class="a-t">✅ 说明</div>
+        本方案为对外宣讲版 v2.0，聚焦业务流程、服务标准与合作方式。具体费用以商品页与当期价格表为准；涉及交易、退换与合规细则，以闲鱼平台规则与海关规定为准。
+      </div>
+
+      <div class="foot">闲鱼 × 日本 eco-ring 二手代购业务流程方案 · v2.0 对外宣讲版 · 2026-11-30</div>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<div id="toast">已复制到剪贴板</div>
+
+<script>
+(function(){
+  var navs=document.querySelectorAll('.nav-item');
+  var panels=document.querySelectorAll('.panel');
+  function go(id){
+    navs.forEach(function(n){n.classList.toggle('active',n.dataset.tab===id);});
+    panels.forEach(function(p){p.classList.toggle('active',p.id===id);});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  navs.forEach(function(n){n.addEventListener('click',function(){go(n.dataset.tab);});});
+
+  var toast=document.getElementById('toast');
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(toast._t);toast._t=setTimeout(function(){toast.classList.remove('show');},1800);
+  }
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=btn.closest('.copy-block');
+      var text='';
+      box.querySelectorAll('.h4,.body').forEach(function(el){text+=el.innerText+'\n';});
+      text=text.trim();
+      if(navigator.clipboard&&window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){showToast('已复制到剪贴板');})
+          .catch(function(){fallback(text);});
+      }else{fallback(text);}
+    });
+  });
+  function fallback(text){
+    var ta=document.createElement('textarea');ta.value=text;
+    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+    ta.select();
+    try{document.execCommand('copy');showToast('已复制到剪贴板');}
+    catch(e){showToast('复制失败，请手动选择');}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>

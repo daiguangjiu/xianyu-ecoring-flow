@@ -1,0 +1,4 @@
+# WorkBuddy 内部数据与临时解析目录，不纳入版本库
+.workbuddy/
+.slidep/
+.DS_Store
