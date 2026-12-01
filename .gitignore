@@ -2,3 +2,5 @@
 .workbuddy/
 .slidep/
 .DS_Store
+# Trust 方案为独立发布的 Git 仓库，不纳入本站版本库
+trust-site/
